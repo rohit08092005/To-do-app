@@ -5,7 +5,7 @@ const API = "tasks.php";
 let currentFilter = "all";
 let allTasks = [];
 
-// ─── DOM Refs ───────────────────────────────
+//DOM Refs
 const taskList    = document.getElementById("task-list");
 const titleInput  = document.getElementById("new-title");
 const descInput   = document.getElementById("new-desc");
@@ -13,7 +13,7 @@ const addBtn      = document.getElementById("add-btn");
 const totalEl     = document.getElementById("total-count");
 const doneEl      = document.getElementById("done-count");
 
-// ─── Fetch all tasks (READ) ──────────────────
+//Fetch all tasks (READ)
 async function fetchTasks() {
   taskList.innerHTML = `<div class="loading">LOADING TASKS...</div>`;
   try {
@@ -29,7 +29,7 @@ async function fetchTasks() {
   }
 }
 
-// ─── Create task (CREATE) ────────────────────
+//Create task (CREATE)
 async function createTask() {
   const title = titleInput.value.trim();
   const desc  = descInput.value.trim();
@@ -63,7 +63,7 @@ async function createTask() {
   addBtn.textContent = "+ Add Task";
 }
 
-// ─── Toggle complete (UPDATE) ────────────────
+// Toggle complete (UPDATE) 
 async function toggleTask(task) {
   const newStatus = task.status === "completed" ? "pending" : "completed";
   try {
@@ -79,7 +79,7 @@ async function toggleTask(task) {
   }
 }
 
-// ─── Save edited task (UPDATE) ───────────────
+//  Save edited task (UPDATE)
 async function saveEdit(id) {
   const card  = document.querySelector(`.task-card[data-id="${id}"]`);
   const title = card.querySelector(".edit-title").value.trim();
@@ -102,7 +102,7 @@ async function saveEdit(id) {
   }
 }
 
-// ─── Delete task (DELETE) ────────────────────
+// Delete task (DELETE) 
 async function deleteTask(id) {
   if (!confirm("Delete this task? This cannot be undone.")) return;
 
@@ -120,7 +120,7 @@ async function deleteTask(id) {
   }
 }
 
-// ─── Render tasks ────────────────────────────
+//  Render tasks
 function renderTasks() {
   const filtered = allTasks.filter(t => {
     if (currentFilter === "pending")   return t.status === "pending";
@@ -172,7 +172,7 @@ function renderTasks() {
   `).join("");
 }
 
-// ─── Edit helpers ────────────────────────────
+//Edit helpers 
 function startEdit(id) {
   document.getElementById(`edit-${id}`).classList.add("active");
   document.querySelector(`.task-card[data-id="${id}"] .view-mode`).style.display = "none";
@@ -185,7 +185,7 @@ function cancelEdit(id) {
   document.querySelector(`.task-card[data-id="${id}"] .task-actions`).style.display = "flex";
 }
 
-// ─── Filter ──────────────────────────────────
+//Filter 
 function setFilter(filter) {
   currentFilter = filter;
   document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -193,13 +193,13 @@ function setFilter(filter) {
   renderTasks();
 }
 
-// ─── Stats ───────────────────────────────────
+// Stats 
 function updateStats() {
   totalEl.textContent = allTasks.length;
   doneEl.textContent  = allTasks.filter(t => t.status === "completed").length;
 }
 
-// ─── Utils ───────────────────────────────────
+// Utils 
 function escapeHtml(str) {
   if (!str) return "";
   return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -218,11 +218,11 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
-// ─── Event Listeners ─────────────────────────
+//Event Listeners 
 addBtn.addEventListener("click", createTask);
 titleInput.addEventListener("keydown", e => {
   if (e.key === "Enter") createTask();
 });
 
-// ─── Init ────────────────────────────────────
+//  Init 
 fetchTasks();

@@ -33,11 +33,11 @@ if ($method === "GET") {
     echo json_encode(["success" => true, "tasks" => $tasks]);
 }
 
-// ─────────────────────────────────────────────
+
 // CREATE — Add a new task
 // POST /php/tasks.php
 // Body: { title, description }
-// ─────────────────────────────────────────────
+
 elseif ($method === "POST") {
     $data        = json_decode(file_get_contents("php://input"), true);
     $title       = mysqli_real_escape_string($conn, trim($data["title"] ?? ""));
@@ -63,11 +63,11 @@ elseif ($method === "POST") {
     }
 }
 
-// ─────────────────────────────────────────────
+
 // UPDATE — Edit task or toggle status
 // PUT /php/tasks.php
 // Body: { id, title, description, status }
-// ─────────────────────────────────────────────
+
 elseif ($method === "PUT") {
     $data        = json_decode(file_get_contents("php://input"), true);
     $id          = intval($data["id"] ?? 0);
@@ -95,11 +95,11 @@ elseif ($method === "PUT") {
     }
 }
 
-// ─────────────────────────────────────────────
+
 // DELETE — Remove a task
 // DELETE /php/tasks.php
 // Body: { id }
-// ─────────────────────────────────────────────
+
 elseif ($method === "DELETE") {
     $data   = json_decode(file_get_contents("php://input"), true);
     $id     = intval($data["id"] ?? 0);

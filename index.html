@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <!-- Header -->
+  <header>
+    <div class="logo"><span>✦</span> TODO</div>
+    <div class="stats">
+      <strong id="total-count">0</strong> total tasks
+      <br>
+      <strong id="done-count">0</strong> completed
+    </div>
+  </header>
+ 
+  <!-- Add Task Form -->
+  <div class="add-form">
+    <h2>New Task</h2>
+    <div class="form-row">
+      <input type="text" id="new-title" placeholder="What needs to be done?" autocomplete="off">
+      <button class="btn btn-primary" id="add-btn">+ Add Task</button>
+    </div>
+    <textarea id="new-desc" rows="2" placeholder="Description (optional)..."></textarea>
+  </div>
+ 
+  <!-- Filter Tabs -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all"       onclick="setFilter('all')">All</button>
+    <button class="filter-btn"        data-filter="pending"   onclick="setFilter('pending')">Pending</button>
+    <button class="filter-btn"        data-filter="completed" onclick="setFilter('completed')">Done</button>
+  </div>
+ 
+  <!-- Task List -->
+  <div class="task-list" id="task-list"></div>
+ 
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
